@@ -1,0 +1,15 @@
+<main class="growy-profile">
+
+  <h1>Приглашения</h1>
+
+  <% if @invites.any? %>
+
+    <%= render @invites %>
+
+  <% else %>
+
+    <p>Пока нет отправленных приглашений.</p>
+
+  <% end %>
+
+</main>

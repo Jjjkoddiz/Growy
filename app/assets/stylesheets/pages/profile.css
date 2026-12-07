@@ -48,6 +48,36 @@
   line-height: var(--line-h3);
 }
 
+.growy-profile-edit-button,
+.growy-profile-edit-button:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 24px;
+  padding: 16px 30px;
+
+  background-color: #2d2d2d;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 20px;
+
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+
+  transition: background-color 0.2s ease;
+}
+
+.growy-profile-edit-button:hover {
+  background-color: #191919;
+  color: #ffffff;
+  text-decoration: none;
+}
+
 .growy-profile-contacts {
   display: flex;
   flex-direction: column;
@@ -335,6 +365,151 @@
   outline-offset: 3px;
 }
 
+/* ПРИГЛАШЕНИЯ */
+
+.growy-profile-invites {
+  width: 100%;
+  margin-top: 48px;
+  padding: 32px 24px;
+
+  background: var(--white);
+  border-radius: 20px;
+  text-align: center;
+}
+
+.growy-invite-description {
+  margin: 16px 0 24px;
+
+  font-family: var(--font-body);
+  font-size: var(--type-base);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.growy-invite-form {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 12px;
+
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.growy-invite-input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 20px;
+
+  border: 1px solid #d5d5d5;
+  border-radius: 16px;
+  background: var(--white);
+
+  font-family: inherit;
+  font-size: var(--type-base);
+  color: var(--text);
+}
+
+.growy-invite-input:focus {
+  outline: 1px solid var(--green);
+  border-color: var(--green);
+}
+
+.growy-invite-submit {
+  min-height: 48px;
+  padding: 12px 24px;
+
+  border: none;
+  border-radius: 16px;
+
+  background: var(--text);
+  color: var(--white);
+
+  font-family: inherit;
+  font-size: var(--type-base);
+  cursor: pointer;
+}
+
+.growy-invite-submit:hover {
+  background: #191919;
+}
+
+.growy-invite-item {
+  margin-top: 12px;
+  padding: 20px;
+
+  border-radius: 16px;
+  background: var(--white);
+}
+
+/* Редактирование пароля */
+
+.growy-profile-edit-card {
+  max-width: 520px;
+}
+
+.growy-profile-edit-card .growy-login-title {
+  margin-bottom: 28px;
+  font-size: clamp(32px, 4vw, 44px);
+}
+
+/* Подтверждение пароля */
+
+.growy-profile-password-field {
+  margin-top: 4px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.growy-profile-edit-hint {
+  margin: 0;
+
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  color: #777777;
+}
+
+/* Отмена */
+
+.growy-profile-edit-cancel {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+
+  color: var(--muted);
+  text-align: center;
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.growy-profile-edit-cancel:hover {
+  color: var(--green);
+}
+
+/* Ошибки заполнения формы */
+
+.growy-profile-edit-errors {
+  padding: 16px;
+
+  border-radius: 12px;
+  background: #fce8e8;
+  color: #b73535;
+
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.growy-profile-edit-errors ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
 @media (max-width: 1000px) {
   .growy-profile {
     margin-top: 40px;
@@ -375,6 +550,20 @@
 
   .growy-profile-logout {
     justify-content: center;
+  }
+
+  .growy-profile-invites {
+    margin-top: 36px;
+    padding: 24px 20px;
+  }
+
+  .growy-invite-form {
+    flex-direction: column;
+  }
+
+  .growy-profile-edit-card .growy-login-title {
+    margin-bottom: 24px;
+    font-size: 36px;
   }
 }
 

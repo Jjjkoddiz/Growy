@@ -1,0 +1,94 @@
+<%= form_with(model: profile,
+    url: profile_path,
+    method: :put,
+    class: "growy-login-form") do |form| %>
+
+  <% if profile.errors.any? || @user.errors.any? %>
+
+    <div class="growy-profile-edit-errors">
+
+      <ul>
+        <% (profile.errors.full_messages + @user.errors.full_messages).each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+
+    </div>
+
+  <% end %>
+
+
+  <!-- ИМЯ -->
+
+  <div class="growy-login-field">
+
+    <%= form.label :username, "Имя" %>
+
+    <%= form.text_field :username,
+        autocomplete: "section-profile name",
+        placeholder: "Введите имя" %>
+
+  </div>
+
+
+  <%= fields_for :user, @user do |user_form| %>
+
+    <!-- ТЕЛЕФОН -->
+
+    <div class="growy-login-field">
+
+      <%= user_form.label :phone, "Телефон для связи" %>
+
+      <%= user_form.telephone_field :phone,
+          autocomplete: "section-profile tel",
+          placeholder: "Введите номер телефона" %>
+
+    </div>
+
+
+    <!-- ПОЧТА -->
+
+    <div class="growy-login-field">
+
+      <%= user_form.label :email, "Почта для связи" %>
+
+      <%= user_form.email_field :email,
+          autocomplete: "section-profile email",
+          placeholder: "Введите email",
+          required: true %>
+
+    </div>
+
+  <% end %>
+
+
+  <!-- ПОДТВЕРЖДЕНИЕ ПАРОЛЯ -->
+
+  <div class="growy-login-field growy-profile-password-field">
+
+    <%= label_tag :current_password, "Текущий пароль" %>
+
+    <%= password_field_tag :current_password, nil,
+        autocomplete: "current-password",
+        placeholder: "Введите пароль" %>
+
+    <p class="growy-profile-edit-hint">
+      Необходим только при изменении почты.
+    </p>
+
+  </div>
+
+
+  <!-- СОХРАНЕНИЕ -->
+
+  <%= form.submit "Сохранить изменения",
+      class: "growy-login-submit" %>
+
+
+  <!-- ОТМЕНА -->
+
+  <%= link_to "Отмена",
+      profile_path,
+      class: "growy-profile-edit-cancel" %>
+
+<% end %>

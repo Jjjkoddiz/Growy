@@ -1,0 +1,13 @@
+<section>
+  <h1><%= @profile.username %></h1>
+
+  <p><%= @profile.about %></p>
+
+  <%= link_to "Редактировать профиль",
+    edit_profile_path,
+    class: "growy-profile-edit-button" %>
+
+  <br>
+
+  <%= link_to "Вернуться в профиль", admin_profile_path %>
+</section>

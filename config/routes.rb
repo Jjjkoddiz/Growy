@@ -1,6 +1,29 @@
 Rails.application.routes.draw do
+  namespace :api, format: "json" do
+    namespace :v1 do
+      get "welcome/index"
+      get "welcome/about"
+    end
+  end
+
   resources :subscriptions, only: :create
 
+  # Маршруты для обычных пользователей
+  resources :internships, only: [:index, :show]
+  resources :favorites, only: [:create, :destroy]
+
+  # Профиль
+  get "profile", to: "profile#show", as: :profile
+  get "profile/edit", to: "profile#edit", as: :edit_profile
+  put "profile", to: "profile#update"
+
+  # Приглашения
+  get "invites", to: "invites#index", as: :invites
+  get "invites/:token", to: "invites#use", as: :use_invite
+  post "invites/create_user", to: "invites#create_user", as: :create_user
+  patch "invites/:id", to: "invites#update", as: :invite
+
+  # Административная часть
   namespace :admin do
     resources :subscriptions, only: :index
 
@@ -12,17 +35,10 @@ Rails.application.routes.draw do
   end
 
   get "about", to: "pages#about"
-  devise_for :users
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  devise_for :users
+
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
   root "pages#home"
 end

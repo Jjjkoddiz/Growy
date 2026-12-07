@@ -1,10 +1,24 @@
 <header class="growy-header">
+
   <%= link_to root_path, class: "growy-logo growy-logo-header" do %>
     <%= image_tag "home/growy-logo-header.webp", alt: "GROWY" %>
   <% end %>
 
   <nav class="growy-nav" aria-label="Основная навигация">
+
     <%= link_to "О нас", about_path,
         class: ("is-active" if current_page?(about_path)) %>
+
+    <% if user_signed_in? %>
+
+      <%= link_to "Стажировки", internships_path,
+          class: ("is-active" if request.path.start_with?("/internships")) %>
+
+      <%= link_to "Профиль", profile_path,
+          class: ("is-active" if request.path.start_with?("/profile")) %>
+
+    <% end %>
+
   </nav>
+
 </header>

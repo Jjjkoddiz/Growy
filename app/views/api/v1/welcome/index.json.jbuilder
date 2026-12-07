@@ -1,0 +1,1 @@
+json.array! @internships, partial: "api/v1/welcome/internship", as: :internship

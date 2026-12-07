@@ -1,9 +1,16 @@
 def seed
-  # create_users
+  reset_db
+  create_users
   create_admin
   create_companies
   create_internships
   # create_favorites
+end
+
+def reset_db
+  Rake::Task['db:drop'].invoke
+  Rake::Task['db:create'].invoke
+  Rake::Task['db:migrate'].invoke
 end
 
 

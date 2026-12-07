@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_21_102859) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_200017) do
   create_table "companies", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -44,6 +44,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_21_102859) do
     t.index ["company_id"], name: "index_internships_on_company_id"
   end
 
+  create_table "invites", force: :cascade do |t|
+    t.integer "inviter_id"
+    t.integer "invitee_id"
+    t.string "email"
+    t.text "token"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["token"], name: "index_invites_on_token", unique: true
+  end
+
+  create_table "profiles", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "username"
+    t.text "about"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_profiles_on_user_id"
+  end
+
   create_table "subscriptions", force: :cascade do |t|
     t.string "email"
     t.datetime "created_at", null: false
@@ -68,4 +87,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_21_102859) do
   add_foreign_key "favorites", "internships"
   add_foreign_key "favorites", "users"
   add_foreign_key "internships", "companies"
+  add_foreign_key "profiles", "users"
 end

@@ -1,0 +1,47 @@
+<main class="growy-login-page">
+
+  <section class="growy-login-card">
+
+    <h1 class="growy-login-title">
+      Вас пригласили в GROWY
+    </h1>
+
+    <p class="growy-invite-description">
+      Создайте пароль, чтобы получить доступ
+      к стажировкам и инсайтам.
+    </p>
+
+    <%= form_with(url: create_user_path,
+        class: "growy-login-form") do |form| %>
+
+      <%= form.hidden_field :token, value: @invite.token %>
+
+      <div class="growy-login-field">
+
+        <%= form.label :email, "Почта" %>
+
+        <%= form.email_field :email,
+            value: @invite.email,
+            disabled: true %>
+
+      </div>
+
+      <div class="growy-login-field">
+
+        <%= form.label :password, "Придумайте пароль" %>
+
+        <%= form.password_field :password,
+            autocomplete: "new-password",
+            minlength: 6,
+            required: true %>
+
+      </div>
+
+      <%= form.submit "Создать аккаунт",
+          class: "growy-login-submit" %>
+
+    <% end %>
+
+  </section>
+
+</main>

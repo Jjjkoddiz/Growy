@@ -6,36 +6,43 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Entry Point">
     <meta name="mobile-web-app-capable" content="yes">
+
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
     <div class="growy-page">
-    <div class="growy-container">
-      
-      <% if current_user && current_user.admin? %>
-        <%= render "application/admin_menubar" %>
-      <% else %>
-        <%= render "application/menubar" %>
-      <% end %>
+      <div class="growy-container">
 
-      <%= yield %>
-      <%= render "application/footer" %>
+        <% if current_user && current_user.admin? %>
+          <%= render "application/admin_menubar" %>
+        <% else %>
+          <%= render "application/menubar" %>
+        <% end %>
+
+        <% flash.each do |type, message| %>
+          <div
+            data-controller="flash"
+            data-flash-message-value="<%= message %>"
+            data-turbo-temporary
+            hidden>
+          </div>
+        <% end %>
+
+        <%= yield %>
+        <%= render "application/footer" %>
+
+      </div>
     </div>
-  </div>
   </body>
 </html>

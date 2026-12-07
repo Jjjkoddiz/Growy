@@ -1,0 +1,16 @@
+<div class="growy-invite-item">
+
+  <p>
+    Пригласил: <%= invite.inviter.email %>
+  </p>
+
+  <p>
+    Получатель: <%= invite.email %>
+  </p>
+
+  <p>
+    Статус:
+    <%= invite.invitee_id.present? ? "Принято" : "Ожидает регистрации" %>
+  </p>
+
+</div>

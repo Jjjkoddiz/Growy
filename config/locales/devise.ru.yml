@@ -1,0 +1,28 @@
+ru:
+  devise:
+    sessions:
+      signed_in: "Вы успешно вошли в аккаунт."
+      signed_out: "Вы вышли из аккаунта."
+      already_signed_out: "Вы вышли из аккаунта."
+
+    failure:
+      already_authenticated: "Вы уже вошли в аккаунт."
+      inactive: "Ваш аккаунт ещё не активирован."
+      invalid: "Неверная почта или пароль."
+      locked: "Ваш аккаунт заблокирован."
+      last_attempt: "Осталась одна попытка входа."
+      not_found_in_database: "Неверная почта или пароль."
+      timeout: "Время сессии истекло. Войдите снова."
+      unauthenticated: "Войдите в аккаунт, чтобы продолжить."
+      unconfirmed: "Подтвердите электронную почту."
+
+    passwords:
+      no_token: "Используйте ссылку из письма для восстановления пароля."
+      send_instructions: "Инструкция по восстановлению пароля отправлена."
+      send_paranoid_instructions: "Если аккаунт существует, вы получите письмо с инструкцией."
+      updated: "Пароль успешно изменён."
+      updated_not_active: "Пароль успешно изменён."
+
+    mailer:
+      reset_password_instructions:
+        subject: "Восстановление пароля GROWY"
